@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multithreaded Chat Application</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <div class="logo">
+                <div class="logo-icon">💬</div>
+                <h1>Chat Room</h1>
+                <p>Real-time multithreaded chat application</p>
+            </div>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Enter your username" maxlength="20">
+                <button id="join-btn" onclick="connect()">Join Chat</button>
+            </div>
+            <div id="login-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="chat-screen hidden">
+        <div class="chat-header">
+            <div class="header-info">
+                <h2>💬 Multithreaded Chat Room</h2>
+                <div class="connection-status">
+                    <span class="status-indicator online"></span>
+                    <span id="connection-status">Connected</span>
+                </div>
+            </div>
+            <div class="user-info">
+                <span>Logged in as: <strong id="current-username"></strong></span>
+                <button id="logout-btn" onclick="logout()">Leave</button>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="sidebar">
+                <div class="active-users-header">
+                    <h3>Active Users</h3>
+                    <span id="user-count" class="user-count">0</span>
+                </div>
+                <div id="active-users" class="active-users-list">
+                    <!-- Active users will be listed here -->
+                </div>
+            </div>
+
+            <div class="main-chat">
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Chat messages will appear here -->
+                </div>
+
+                <div class="message-input-area">
+                    <textarea id="message-input" placeholder="Type your message here..." rows="3" maxlength="500"></textarea>
+                    <button id="send-btn" onclick="sendMessage()">
+                        <span>Send</span>
+                        <span class="send-icon">📤</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load scripts in correct order -->
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>
